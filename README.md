@@ -1,4 +1,5 @@
 # Port Scanner Lite
+![tests](https://github.com/RahilSahu/port-scanner-lite/actions/workflows/tests.yml/badge.svg)
 
 A small, careful TCP connect scanner written in Python, for checking
 your own systems during lab work and authorised security assessments.
