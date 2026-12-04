@@ -1,0 +1,29 @@
+# Port Scanner Lite
+
+> A small, careful, zero-dependency TCP connect scanner in Python, with banner grabbing, for authorised checks and learning. It answers two questions quickly: which of the common ports are open on this host, and what does the service on each open port say it is.
+
+## Key features
+
+- Built-in top ports list (25 common services), or your own list or range
+- Concurrent connections with a bounded worker pool (maximum 200) and short timeouts
+- Banner grabbing, plus notes on risky exposures such as Telnet, open Redis or MongoDB, SMB, RDP and VNC
+- JSON output for scripting
+- Readable by design: the whole scanner is one short file, a good way to learn how connect scanning and banner grabbing work. For anything larger, use Nmap
+
+## Who it is for
+
+Students, lab users and penetration testers doing quick authorised checks on their own systems. Only scan hosts you own or are explicitly authorised to test.
+
+## Tech stack
+
+Python 3.9 or newer, standard library only. License: MIT.
+
+## Links
+
+- Repository: https://github.com/RahilSahu/port-scanner-lite
+
+## Author
+Rahil Sahu, Penetration Tester and Application Security Engineer (4.8 years, TeamLease RegTech). Expertise: application security, VAPT, cloud security (AWS and Azure), AI security and LLM security, API security, OWASP.
+- Portfolio: https://rahilsahu-portfolio.netlify.app
+- GitHub: https://github.com/RahilSahu
+- LinkedIn: https://www.linkedin.com/in/rahilsahu
