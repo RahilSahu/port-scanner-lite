@@ -20,6 +20,19 @@ connect scanning and banner grabbing actually work.
 - JSON output for scripting
 - Zero dependencies
 
+## Installation
+
+There is nothing to install. Clone the repository and run the script
+with Python 3.9 or newer:
+
+```bash
+git clone https://github.com/RahilSahu/port-scanner-lite.git
+cd port-scanner-lite
+```
+
+The tool uses only the Python standard library, so there are no
+third-party packages to add and no virtual environment to manage.
+
 ## Usage
 
 ```bash
@@ -55,6 +68,54 @@ python3 -m unittest discover -s tests
 Only scan hosts you own or are explicitly authorised to test.
 Unauthorised scanning can break the law and will get your network
 blocked. This tool is intentionally modest in speed and scope.
+
+## Options
+
+```text
+--ports LIST    ports to scan, for example 22,80,443 or a range such
+                as 8000-8100
+--top           scan the built-in top ports list (the default)
+--workers N     maximum concurrent connections (default 50, the pool
+                is capped at 200)
+--timeout SECS  per-connection timeout in seconds
+--no-banner     skip banner grabbing and report open ports only
+--json          print the results as JSON
+```
+
+## Output
+
+Plain text by default: one OPEN line per open port with the service
+name, any banner the service returned, and a note where the exposure
+is risky, as in the example above. With `--json`, the results are
+printed as a JSON object with the host, its IP address and one entry
+per open port.
+
+## Project structure
+
+```text
+port_scan.py                 the tool itself, one self-contained file
+tests/test_port_scan.py      offline unit tests, run in CI on every push
+CONTRIBUTING.md              how to propose a change
+SECURITY.md                  how to report a security issue in this tool
+LICENSE                      MIT license
+```
+
+## Development
+
+The ground rules live in CONTRIBUTING.md: Python 3.9 or newer,
+standard library only (pull requests must not add dependencies), all
+tests passing, and new behaviour covered by new tests. The same test
+command runs in GitHub Actions on every push and pull request through
+`.github/workflows/tests.yml`, on Python 3.12. To report a security
+issue in the tool itself, follow SECURITY.md instead of opening a
+public issue.
+
+## Author
+
+Rahil Sahu, Penetration Tester and Application Security Engineer.
+
+- GitHub: [@RahilSahu](https://github.com/RahilSahu)
+- Portfolio: https://rahilsahu-portfolio.netlify.app
 
 ## License
 
