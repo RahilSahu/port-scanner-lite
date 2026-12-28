@@ -11,6 +11,7 @@ Features:
 - Concurrent connections with a bounded worker pool
 - Optional banner grabbing with a short timeout
 - JSON output for scripting
+- Optional non-zero exit when a risky service is open, for CI gating
 
 Only scan hosts you own or are explicitly authorised to test.
 Unauthorised scanning can violate law and acceptable-use policies.
@@ -118,6 +119,11 @@ def scan(host: str, ports: list[int], workers: int = 50, timeout: float = 1.5, g
     return sorted(open_ports, key=lambda r: r.port)
 
 
+def has_risky(results: list[PortResult]) -> bool:
+    """True when any open port carries a risky-service note."""
+    return any(r.note for r in results)
+
+
 def resolve(host: str) -> str:
     return socket.gethostbyname(host)
 
@@ -133,6 +139,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--timeout", type=float, default=1.5, help="Per-connection timeout in seconds")
     parser.add_argument("--no-banner", action="store_true", help="Skip banner grabbing")
     parser.add_argument("--json", action="store_true", help="Print results as JSON")
+    parser.add_argument("--fail-on-risky", action="store_true",
+                        help="Exit 1 if any open port is a risky service (Telnet, Redis, SMB, and similar), for CI gating")
     args = parser.parse_args(argv)
 
     try:
@@ -159,6 +167,9 @@ def main(argv: list[str] | None = None) -> int:
             print(line)
             if r.note:
                 print(f"      Note: {r.note}")
+    if args.fail_on_risky and has_risky(results):
+        print("Risky service found on an open port.", file=sys.stderr)
+        return 1
     return 0
 
 
