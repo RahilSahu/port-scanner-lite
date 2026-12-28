@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from port_scan import check_port, parse_ports, scan
+from port_scan import PortResult, check_port, has_risky, parse_ports, scan
 
 
 class ParsePortsTests(unittest.TestCase):
@@ -61,6 +61,21 @@ class ScanTests(unittest.TestCase):
     def test_scan_returns_sorted_open_ports(self):
         results = scan("127.0.0.1", [self.port], timeout=2.0)
         self.assertEqual([r.port for r in results], [self.port])
+
+
+class HasRiskyTests(unittest.TestCase):
+    def test_risky_note_is_flagged(self):
+        results = [PortResult(port=22, service="ssh"),
+                   PortResult(port=23, service="telnet", note="cleartext")]
+        self.assertTrue(has_risky(results))
+
+    def test_no_risky_notes(self):
+        results = [PortResult(port=22, service="ssh"),
+                   PortResult(port=443, service="https")]
+        self.assertFalse(has_risky(results))
+
+    def test_empty_results(self):
+        self.assertFalse(has_risky([]))
 
 
 if __name__ == "__main__":
