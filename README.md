@@ -18,6 +18,7 @@ connect scanning and banner grabbing actually work.
 - Banner grabbing with short timeouts
 - Notes on risky exposures (Telnet, open Redis or MongoDB, SMB, RDP, VNC)
 - JSON output for scripting
+- `--fail-on-risky` exits 1 when a risky service is open, so a CI job can gate on it
 - Zero dependencies
 
 ## Installation
@@ -39,6 +40,7 @@ third-party packages to add and no virtual environment to manage.
 python3 port_scan.py 192.168.1.10
 python3 port_scan.py scanme.example.com --ports 22,80,443,8000-8100
 python3 port_scan.py 192.168.1.10 --json --no-banner
+python3 port_scan.py 192.168.1.10 --fail-on-risky
 ```
 
 Example output:
@@ -80,6 +82,9 @@ blocked. This tool is intentionally modest in speed and scope.
 --timeout SECS  per-connection timeout in seconds
 --no-banner     skip banner grabbing and report open ports only
 --json          print the results as JSON
+--fail-on-risky exit 1 if any open port is a risky service
+                (Telnet, plain FTP, Redis, MongoDB, RDP, VNC, SMB),
+                for use as a CI gate; exit 0 otherwise
 ```
 
 ## Output
